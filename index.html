@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PETANI CERDAS: BELAJAR ZAKAT PERTANIAN — SDIT Fajar Ilahi 3 Sei Beduk</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HALAMAN PEMBUKA -->
+  <section id="splash-screen" class="splash-screen active" aria-label="Halaman Pembuka">
+    <div class="splash-card">
+      <div class="islamic-badge">Bismillahirrahmanirrahim • Fiqih Kelas V</div>
+      <div class="field-illustration" aria-hidden="true">
+        <div class="sun-orb"></div>
+        <div class="hill-back"></div>
+        <div class="hill-front"></div>
+        <div class="farmer-figure">
+          <span class="farmer-hat"></span>
+          <span class="farmer-head"></span>
+          <span class="farmer-body"></span>
+        </div>
+        <div class="crop-stalks">
+          <span>🌾</span>
+          <span>🌾</span>
+          <span>🌾</span>
+          <span>🌿</span>
+          <span>🌾</span>
+        </div>
+      </div>
+      <h1 class="splash-title">BELAJAR ZAKAT PERTANIAN</h1>
+      <p class="splash-subtitle">Media Pembelajaran Interaktif <strong>PETANI CERDAS</strong></p>
+      <div class="identity-box">
+        <p><strong>Satuan Pendidikan:</strong> SDIT Fajar Ilahi 3 Sei Beduk</p>
+        <p><strong>Mata Pelajaran / Kelas:</strong> Fiqih / Kelas V (Lima)</p>
+        <p><strong>Guru Pengampu:</strong> Hairuddin, M.Pd., Gr.</p>
+      </div>
+      <button id="btn-start" class="btn btn-gold btn-lg" type="button">MULAI BELAJAR</button>
+    </div>
+  </section>
+
+  <!-- APLIKASI UTAMA -->
+  <div id="app-shell" class="app-shell hidden">
+    <header class="top-header">
+      <div class="brand-wrap">
+        <span class="brand-emblem">🌾</span>
+        <div>
+          <div class="brand-title">PETANI CERDAS</div>
+          <div class="brand-sub">SDIT Fajar Ilahi 3 Sei Beduk • Fiqih Kelas V</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="student-chip">
+          <label for="global-student-name" class="sr-only">Nama Siswa</label>
+          <input id="global-student-name" type="text" placeholder="Nama Siswa..." />
+          <label for="global-student-class" class="sr-only">Kelas</label>
+          <select id="global-student-class">
+            <option value="V-A">Kelas V-A</option>
+            <option value="V-B">Kelas V-B</option>
+            <option value="V-C">Kelas V-C</option>
+          </select>
+        </div>
+
+        <div class="mode-toggle" role="group" aria-label="Mode Pengguna">
+          <button id="mode-siswa-btn" class="mode-btn active" type="button" data-mode="siswa">Mode Siswa</button>
+          <button id="mode-guru-btn" class="mode-btn" type="button" data-mode="guru">Mode Guru</button>
+          <button id="mode-evaluasi-btn" class="mode-btn" type="button" data-mode="evaluasi">Mode Evaluasi</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="main-nav" aria-label="Menu Utama">
+      <button class="nav-btn active" data-section="beranda" type="button">Beranda</button>
+      <button class="nav-btn" data-section="tujuan" type="button">Tujuan Pembelajaran</button>
+      <button class="nav-btn" data-section="materi" type="button">Materi</button>
+      <button class="nav-btn" data-section="video" type="button">Video Pembelajaran</button>
+      <button class="nav-btn" data-section="kalkulator" type="button">Kalkulator Zakat</button>
+      <button class="nav-btn" data-section="game" type="button">Game Edukasi</button>
+      <button class="nav-btn" data-section="kuis" type="button">Kuis</button>
+      <button class="nav-btn" data-section="hasil" type="button">Hasil Belajar</button>
+    </nav>
+
+    <div id="toast-notification" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <main class="content-container">
+      <!-- 1. BERANDA -->
+      <section id="sec-beranda" class="page-section active">
+        <div class="card hero-card">
+          <div>
+            <span class="pill-gold">Ahlan wa Sahlan, Sahabat Tani Cilik!</span>
+            <h2>Mengenal Zakat Pertanian dengan Cara Menyenangkan</h2>
+            <p>
+              Di sawah dan kebun yang subur, setiap butir padi dan buah yang dipanen memiliki hak
+              orang lain yang perlu ditunaikan. Yuk, pelajari ketentuan zakat pertanian, hitung
+              kadarnya, mainkan game edukasi, dan kerjakan kuis interaktif!
+            </p>
+            <div class="quick-actions">
+              <button class="btn btn-primary" type="button" data-jump="materi">Pelajari Materi</button>
+              <button class="btn btn-outline" type="button" data-jump="kalkulator">Buka Kalkulator</button>
+              <button class="btn btn-outline" type="button" data-jump="kuis">Mulai Kuis</button>
+            </div>
+          </div>
+          <div class="infographic-mini">
+            <div class="info-tile">
+              <strong>Nisab (Ilustrasi)</strong>
+              <span>5 Wasaq ≈ 653 kg</span>
+            </div>
+            <div class="info-tile">
+              <strong>Air Alami</strong>
+              <span>10% (Tanpa Biaya)</span>
+            </div>
+            <div class="info-tile">
+              <strong>Irigasi Berbiaya</strong>
+              <span>5% (Ada Biaya)</span>
+            </div>
+            <div class="info-tile">
+              <strong>Waktu Bayar</strong>
+              <span>Saat Panen</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="google-doc-bar card">
+          <div>
+            <h3>Dokumen & Ringkasan Pembelajaran</h3>
+            <p class="muted">Akses materi, cetak laporan hasil belajar, atau unduh ringkasan siswa.</p>
+          </div>
+          <div class="doc-buttons">
+            <button id="btn-open-gdoc" class="btn btn-primary" type="button">BUKA MATERI DI GOOGLE DOKUMEN</button>
+            <button id="btn-print-report" class="btn btn-outline" type="button">CETAK HASIL BELAJAR</button>
+            <button id="btn-download-summary" class="btn btn-gold" type="button">UNDUH RINGKASAN MATERI</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. TUJUAN PEMBELAJARAN -->
+      <section id="sec-tujuan" class="page-section">
+        <div class="card">
+          <h2>Capaian & Tujuan Pembelajaran</h2>
+          <div class="cp-box">
+            <strong>Capaian Pembelajaran (CP):</strong>
+            <p>Peserta didik memahami pengertian dan ketentuan zakat pertanian.</p>
+          </div>
+          <ol class="tp-list">
+            <li><strong>TP 1:</strong> Peserta didik mampu menjelaskan pengertian zakat pertanian.</li>
+            <li><strong>TP 2:</strong> Peserta didik mampu menjelaskan hukum dan dasar hukum zakat pertanian.</li>
+            <li><strong>TP 3:</strong> Peserta didik mampu menyebutkan syarat dan ketentuan zakat pertanian.</li>
+            <li><strong>TP 4:</strong> Peserta didik mampu menjelaskan nisab dan persentase zakat pertanian.</li>
+            <li><strong>TP 5:</strong> Peserta didik mampu menghitung zakat hasil pertanian melalui simulasi.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 3. MATERI PEMBELAJARAN (SLIDE INTERAKTIF) -->
+      <section id="sec-materi" class="page-section">
+        <div class="card">
+          <div class="slide-header">
+            <div>
+              <h2>Slide Materi Interaktif</h2>
+              <p class="muted">Gunakan tombol navigasi slide untuk menelusuri 6 bagian utama materi.</p>
+            </div>
+            <span id="slide-counter" class="badge-green">Slide 1 / 6</span>
+          </div>
+
+          <div class="slide-dots" id="slide-dots"></div>
+          <div id="slide-stage" class="slide-stage"></div>
+
+          <div class="slide-controls">
+            <button id="btn-prev-slide" class="btn btn-outline" type="button">← Slide Sebelumnya</button>
+            <button id="btn-next-slide" class="btn btn-primary" type="button">Slide Berikutnya →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. VIDEO PEMBELAJARAN -->
+      <section id="sec-video" class="page-section">
+        <div class="card">
+          <h2>Video Pembelajaran Zakat Pertanian</h2>
+          <p class="muted">
+            Guru dapat menyematkan tautan video YouTube atau video pembelajaran lokal milik sekolah,
+            serta menyimak panduan alur video di bawah ini.
+          </p>
+
+          <div class="video-config-box">
+            <label for="video-url-input"><strong>Tautan Video YouTube (Opsional untuk Guru):</strong></label>
+            <div class="inline-row">
+              <input id="video-url-input" type="url" placeholder="Contoh: https://www.youtube.com/watch?v=..." />
+              <button id="btn-load-video" class="btn btn-primary" type="button">Muat Video</button>
+            </div>
+          </div>
+
+          <div id="video-player-area" class="video-placeholder">
+            <div class="video-mock-card">
+              <div class="video-play-icon">▶</div>
+              <h3>Panduan Alur Video: "Kisah Panen Berkah Pak Hasan"</h3>
+              <p>
+                1) Mengenal kebun & sawah di sekitar tempat tinggal • 2) Memahami ayat panen (QS.
+                Al-An'am: 141) • 3) Membedakan irigasi alami (10%) dan berbiaya (5%) • 4) Menghitung
+                zakat saat panen.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. KALKULATOR ZAKAT PERTANIAN -->
+      <section id="sec-kalkulator" class="page-section">
+        <div class="grid-two">
+          <div class="card">
+            <h2>Kalkulator Zakat Pertanian</h2>
+            <p class="muted">
+              Simulasi perhitungan zakat hasil panen berbasis ilustrasi nisab <strong>653 kg</strong> (5 wasaq).
+            </p>
+
+            <form id="calc-form" class="form-stack">
+              <div class="form-group">
+                <label for="calc-nama">Nama Siswa</label>
+                <input id="calc-nama" type="text" placeholder="Masukkan nama siswa" required />
+              </div>
+
+              <div class="form-group">
+                <label for="calc-panen">Jumlah Hasil Panen (kg)</label>
+                <input id="calc-panen" type="number" min="0" step="0.1" placeholder="Contoh: 1000" required />
+              </div>
+
+              <div class="form-group">
+                <label for="calc-pengairan">Jenis Pengairan</label>
+                <select id="calc-pengairan">
+                  <option value="alami">Air Hujan / Sungai / Sumber Alami (10%)</option>
+                  <option value="biaya">Irigasi Berbiaya / Tenaga Tambahan (5%)</option>
+                  <option value="campuran">Simulasi Pengairan Campuran Seimbang (7,5%)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="calc-persen-display">Persentase Zakat Otomatis</label>
+                <input id="calc-persen-display" type="text" readonly value="10%" />
+              </div>
+
+              <div class="inline-row">
+                <button type="submit" class="btn btn-primary">Hitung Zakat</button>
+                <button type="button" id="btn-save-calc" class="btn btn-gold">Simpan Hasil ke Catatan</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="calc-result-card" class="card result-card">
+            <h3>Hasil Simulasi Perhitungan</h3>
+            <p class="muted">
+              Contoh acuan: Hasil panen <strong>1.000 kg</strong> dengan pengairan <strong>Air hujan</strong> (10%) menghasilkan zakat <strong>100 kg</strong> dan sisa <strong>900 kg</strong>.
+            </p>
+            <div id="calc-output" class="calc-output-empty">
+              Isi formulir di samping lalu klik <strong>Hitung Zakat</strong> untuk melihat kartu hasil.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. GAME EDUKASI -->
+      <section id="sec-game" class="page-section">
+        <div class="card">
+          <div class="game-top-bar">
+            <div>
+              <h2>Game Edukasi Petani Cerdas</h2>
+              <p class="muted">Kumpulkan poin dari 3 permainan interaktif: Tebak Gambar, Benar/Salah, dan Tantangan Petani Cerdas.</p>
+            </div>
+            <div class="score-pill">Total Poin: <strong id="game-total-points">0</strong></div>
+          </div>
+
+          <div class="game-tabs">
+            <button class="game-tab active" data-game="tebak-gambar" type="button">1. Tebak Gambar</button>
+            <button class="game-tab" data-game="benar-salah" type="button">2. Benar atau Salah</button>
+            <button class="game-tab" data-game="tantangan" type="button">3. Tantangan Petani Cerdas</button>
+          </div>
+
+          <div id="game-stage" class="game-stage"></div>
+        </div>
+      </section>
+
+      <!-- 7. KUIS INTERAKTIF -->
+      <section id="sec-kuis" class="page-section">
+        <div class="card">
+          <div class="quiz-header">
+            <div>
+              <h2>Kuis Interaktif Fiqih Zakat Pertanian</h2>
+              <p class="muted">Terdiri dari 10 Pilihan Ganda, 5 Benar/Salah, dan 3 Uraian Singkat (soal diacak).</p>
+            </div>
+            <button id="btn-restart-quiz" class="btn btn-outline" type="button">Ulang / Acak Ulang Kuis</button>
+          </div>
+
+          <div id="quiz-progress-bar" class="quiz-progress">Soal 1 dari 18</div>
+          <div id="quiz-container"></div>
+          <div id="quiz-summary" class="quiz-summary hidden"></div>
+        </div>
+      </section>
+
+      <!-- 8. HASIL BELAJAR & PANEL GURU/EVALUASI -->
+      <section id="sec-hasil" class="page-section">
+        <div class="card">
+          <h2>Hasil Belajar Siswa</h2>
+          <div class="result-grid" id="student-report-cards">
+            <div class="stat-box"><span>Nama Siswa</span><strong id="rep-nama">-</strong></div>
+            <div class="stat-box"><span>Kelas</span><strong id="rep-kelas">-</strong></div>
+            <div class="stat-box"><span>Nilai Kuis</span><strong id="rep-nilai">0</strong></div>
+            <div class="stat-box"><span>Jawaban Benar</span><strong id="rep-benar">0</strong></div>
+            <div class="stat-box"><span>Jawaban Salah</span><strong id="rep-salah">0</strong></div>
+            <div class="stat-box"><span>Predikat</span><strong id="rep-predikat">Belum Dinilai</strong></div>
+          </div>
+
+          <div class="motivation-banner" id="rep-motivasi">
+            "Barang siapa menempuh jalan untuk mencari ilmu, Allah akan memudahkan baginya jalan menuju surga." Semangat terus belajar, ya!
+          </div>
+
+          <div class="inline-row sync-row">
+            <button id="btn-sync-sheet" class="btn btn-primary" type="button">Simpan Nilai ke Google Spreadsheet</button>
+            <span id="sync-status-text" class="muted">Status sinkronisasi: Menunggu pengiriman data.</span>
+          </div>
+        </div>
+
+        <!-- Panel Mode Guru & Mode Evaluasi -->
+        <div id="teacher-evaluation-panel" class="card teacher-panel">
+          <div class="teacher-header">
+            <div>
+              <h3 id="panel-mode-title">Rekap & Evaluasi Kelas (Mode Guru)</h3>
+              <p class="muted" id="panel-mode-desc">
+                Pantau nilai siswa, hasil kalkulator terakhir, dan status ketuntasan (KKM / batas tuntas = 75).
+              </p>
+            </div>
+            <div class="inline-row">
+              <label for="gas-webapp-url" class="sr-only">URL Google Apps Script Web App</label>
+              <input id="gas-webapp-url" type="url" placeholder="Tempel URL Web App Google Apps Script..." />
+              <button id="btn-save-gas-url" class="btn btn-outline" type="button">Simpan URL</button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Nama Siswa</th>
+                  <th>Kelas</th>
+                  <th>Tanggal</th>
+                  <th>Nilai Kuis</th>
+                  <th>Benar</th>
+                  <th>Hasil Kalkulator</th>
+                  <th>Status Ketuntasan</th>
+                </tr>
+              </thead>
+              <tbody id="rekap-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p><strong>PETANI CERDAS: BELAJAR ZAKAT PERTANIAN</strong> — SDIT Fajar Ilahi 3 Sei Beduk • Guru: Hairuddin, M.Pd., Gr.</p>
+      <p class="muted">Catatan: Angka nisab 653 kg merupakan ilustrasi pembelajaran berbasis 5 wasaq; penerapan fikih menyesuaikan ketentuan dan standar yang digunakan.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
